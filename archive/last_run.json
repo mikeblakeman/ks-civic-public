@@ -1,8 +1,8 @@
 {
-  "ran_at": "2026-11-28T20:57:31Z",
+  "ran_at": "2026-11-29T21:19:54Z",
   "targets": 28,
-  "ok": 21,
-  "changed": 9,
+  "ok": 22,
+  "changed": 8,
   "failed": [
     {
       "slug": "mann-home",
@@ -13,11 +13,6 @@
       "slug": "mann-priorities",
       "outcome": "http_error",
       "note": "status 403"
-    },
-    {
-      "slug": "day-home",
-      "outcome": "fetch_error",
-      "note": "SSLError"
     },
     {
       "slug": "sykes-home",
