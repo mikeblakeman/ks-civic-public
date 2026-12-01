@@ -1,24 +1,9 @@
 {
-  "ran_at": "2026-11-29T21:19:54Z",
-  "targets": 28,
-  "ok": 22,
-  "changed": 8,
+  "ran_at": "2026-12-01T03:54:11Z",
+  "targets": 11,
+  "ok": 8,
+  "changed": 6,
   "failed": [
-    {
-      "slug": "mann-home",
-      "outcome": "http_error",
-      "note": "status 403"
-    },
-    {
-      "slug": "mann-priorities",
-      "outcome": "http_error",
-      "note": "status 403"
-    },
-    {
-      "slug": "sykes-home",
-      "outcome": "fetch_error",
-      "note": "ConnectionError"
-    },
     {
       "slug": "governor-office",
       "outcome": "http_error",

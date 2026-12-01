@@ -7,7 +7,7 @@
  },
  "stale_after_days": 90,
  "repo_url": "https://github.com/mikeblakeman/ks-civic-relay/blob/main/",
- "data_as_of": "2026-11-29",
+ "data_as_of": "2026-12-01",
  "section_order": [
   "commitments",
   "votes",
@@ -1032,7 +1032,7 @@
      "seat_id": "ks-treasurer"
     }
    ],
-   "data_as_of": "2026-11-29",
+   "data_as_of": "2026-12-01",
    "sections_with_data": [
     "commitments",
     "claims",
@@ -1171,7 +1171,7 @@
      "seat_id": "ks-attorney-general"
     }
    ],
-   "data_as_of": "2026-11-29",
+   "data_as_of": "2026-12-01",
    "sections_with_data": [
     "commitments",
     "claims",
