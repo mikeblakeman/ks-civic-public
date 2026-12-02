@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-01T03:59:44Z",
+  "published_at": "2026-12-02T11:53:42Z",
   "included": [
     "civic.db",
     "registry",
@@ -11,9 +11,9 @@
     "playbook"
   ],
   "archive": {
-    "ran_at": "2026-12-01T03:54:11Z",
+    "ran_at": "2026-12-02T11:50:12Z",
     "targets": 11,
-    "ok": 8,
+    "ok": 7,
     "changed": 6,
     "failed": [
       {
@@ -28,6 +28,11 @@
       },
       {
         "slug": "insurance-office",
+        "outcome": "http_error",
+        "note": "status 403"
+      },
+      {
+        "slug": "usd497-home",
         "outcome": "http_error",
         "note": "status 403"
       }
@@ -237,17 +242,17 @@
     "errors": []
   },
   "social": {
-    "ran_at": "2026-12-01T03:59:28Z",
+    "ran_at": "2026-12-02T11:53:27Z",
     "accounts": [
       {
         "person_id": "holscher-cindy",
         "handle": "cindyforkansas.bsky.social",
         "status": "probable",
-        "seen_this_run": 669,
-        "stored": 669,
+        "seen_this_run": 670,
+        "stored": 670,
         "complete": true,
         "missing": 0,
-        "flagged": 160
+        "flagged": 161
       },
       {
         "person_id": "day-jennifer",
