@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-04T21:32:52Z",
+  "published_at": "2026-12-05T21:24:55Z",
   "included": [
     "civic.db",
     "registry",
@@ -11,7 +11,7 @@
     "playbook"
   ],
   "archive": {
-    "ran_at": "2026-12-04T21:30:09Z",
+    "ran_at": "2026-12-05T21:18:54Z",
     "targets": 11,
     "ok": 7,
     "changed": 4,
@@ -242,7 +242,7 @@
     "errors": []
   },
   "social": {
-    "ran_at": "2026-12-04T21:32:36Z",
+    "ran_at": "2026-12-05T21:24:40Z",
     "accounts": [
       {
         "person_id": "holscher-cindy",
