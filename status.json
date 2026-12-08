@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-06T21:23:12Z",
+  "published_at": "2026-12-08T00:50:32Z",
   "included": [
     "civic.db",
     "registry",
@@ -83,6 +83,7 @@
       }
     },
     "errors": [
+      "schema: 403 Client Error: Forbidden for url: https://www.kslegislature.gov/b2025_26/api/schema/",
       "b2021_22: API returned no legislators (biennium may not be served)",
       "b2019_20: API returned no legislators (biennium may not be served)"
     ],
