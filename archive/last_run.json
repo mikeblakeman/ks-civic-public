@@ -1,8 +1,8 @@
 {
-  "ran_at": "2026-12-09T00:08:02Z",
+  "ran_at": "2026-12-10T04:12:23Z",
   "targets": 11,
   "ok": 7,
-  "changed": 5,
+  "changed": 4,
   "failed": [
     {
       "slug": "governor-office",
