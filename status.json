@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-10T04:16:11Z",
+  "published_at": "2026-12-11T06:41:14Z",
   "included": [
     "civic.db",
     "registry",
@@ -11,10 +11,10 @@
     "playbook"
   ],
   "archive": {
-    "ran_at": "2026-12-10T04:12:23Z",
+    "ran_at": "2026-12-11T06:37:55Z",
     "targets": 11,
     "ok": 7,
-    "changed": 4,
+    "changed": 5,
     "failed": [
       {
         "slug": "governor-office",
@@ -243,7 +243,7 @@
     "errors": []
   },
   "social": {
-    "ran_at": "2026-12-10T04:15:55Z",
+    "ran_at": "2026-12-11T06:40:58Z",
     "accounts": [
       {
         "person_id": "holscher-cindy",
