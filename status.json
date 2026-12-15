@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-14T04:27:34Z",
+  "published_at": "2026-12-15T08:59:46Z",
   "included": [
     "civic.db",
     "registry",
@@ -40,12 +40,6 @@
   },
   "kslegis": {
     "biennia": {
-      "b2019_20": {
-        "legislators": 0
-      },
-      "b2021_22": {
-        "legislators": 0
-      },
       "b2023_24": {
         "base": "https://www.kslegislature.gov/api/v1/",
         "governor_actions": 232,
@@ -60,9 +54,10 @@
     "envelopes": {
       "governor-actions": {
         "count": 305,
+        "next": "https://www.kslegislature.gov/api/v1/governor-actions/?biennium=b2025_26&limit=200&offset=200&page_size=1000",
         "next_offset": 200,
         "page_len": 200,
-        "paged_by": "offset",
+        "previous": null,
         "previous_offset": null
       },
       "legislators": {
@@ -76,16 +71,16 @@
         "count": 746,
         "kpid": "sen_masterson_ty_1",
         "name": "Ty Masterson",
+        "next": "https://www.kslegislature.gov/api/v1/legislators/sen_masterson_ty_1/voting-record/?biennium=b2025_26&limit=100&offset=100&page_size=1000",
         "next_offset": 100,
         "page_len": 100,
-        "paged_by": "offset",
+        "previous": null,
         "previous_offset": null
       }
     },
     "errors": [
-      "schema: 403 Client Error: Forbidden for url: https://www.kslegislature.gov/b2025_26/api/schema/",
-      "b2021_22: API returned no legislators (biennium may not be served)",
-      "b2019_20: API returned no legislators (biennium may not be served)"
+      "b2021_22 legislators: 400 Client Error: Bad Request for url: https://www.kslegislature.gov/api/v1/legislators/?biennium=b2021_22&page_size=1000",
+      "b2019_20 legislators: 400 Client Error: Bad Request for url: https://www.kslegislature.gov/api/v1/legislators/?biennium=b2019_20&page_size=1000"
     ],
     "keyed": true,
     "people": {
@@ -232,7 +227,7 @@
         }
       }
     },
-    "requests": 271,
+    "requests": 269,
     "warnings": []
   },
   "census": {

@@ -37,6 +37,72 @@ paths:
               schema:
                 $ref: '#/components/schemas/ApiRootResponse'
           description: ''
+  /api/v1/amendments/:
+    get:
+      operationId: v1_amendments_retrieve
+      description: 'Floor amendments offered in Committee of the Whole, each with
+        its outcome: adopted, rejected, withdrawn, or pending when no result has been
+        recorded. Committee amendments are not included; they arrive as committee
+        reports in a bill''s history.'
+      summary: Floor amendments
+      parameters:
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: bill_no
+        schema:
+          type: string
+        description: Canonical bill number, e.g. HB2001.
+      - in: query
+        name: chamber
+        schema:
+          type: string
+          enum:
+          - house
+          - senate
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      - in: query
+        name: limit
+        schema:
+          type: integer
+      - in: query
+        name: offset
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - adopted
+          - pending
+          - rejected
+          - withdrawn
+      tags:
+      - Bills
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AmendmentsEnvelope'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/AmendmentsEnvelope'
+          description: ''
   /api/v1/appointments/:
     get:
       operationId: v1_appointments_list
@@ -300,6 +366,62 @@ paths:
               schema:
                 $ref: '#/components/schemas/ChamberStatusResponse'
           description: ''
+  /api/v1/committee-reports/:
+    get:
+      operationId: v1_committee_reports_retrieve
+      description: Standing committee reports on bills and resolutions, each with
+        the committee, its recommendation, whether it amended the measure, and the
+        report PDF. Appointment reports are not included.
+      summary: Committee reports
+      parameters:
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: bill_no
+        schema:
+          type: string
+        description: Canonical bill number, e.g. HB2001.
+      - in: query
+        name: chamber
+        schema:
+          type: string
+          enum:
+          - house
+          - senate
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      - in: query
+        name: limit
+        schema:
+          type: integer
+      - in: query
+        name: offset
+        schema:
+          type: integer
+      tags:
+      - Bills
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommitteeReportsEnvelope'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/CommitteeReportsEnvelope'
+          description: ''
   /api/v1/committees/:
     get:
       operationId: v1_committees_list
@@ -404,6 +526,124 @@ paths:
             application/msgpack:
               schema:
                 $ref: '#/components/schemas/Committee'
+          description: ''
+  /api/v1/conference-committee-reports/:
+    get:
+      operationId: v1_conference_committee_reports_list
+      description: |-
+        Released conference committee reports, with the CCR brief when one exists.
+
+        Filter examples:
+            ?bill_no=SB98
+            ?chamber=house
+      parameters:
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: bill_no
+        schema:
+          type: string
+        description: Canonical bill number, e.g. HB2001.
+      - in: query
+        name: chamber
+        schema:
+          type: string
+          enum:
+          - house
+          - senate
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedConferenceCommitteeReportList'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/PaginatedConferenceCommitteeReportList'
+          description: ''
+  /api/v1/conference-committee-reports/{apn}/:
+    get:
+      operationId: v1_conference_committee_reports_retrieve
+      description: |-
+        Released conference committee reports, with the CCR brief when one exists.
+
+        Filter examples:
+            ?bill_no=SB98
+            ?chamber=house
+      parameters:
+      - in: path
+        name: apn
+        schema:
+          type: string
+          pattern: ^[^?]+$
+        required: true
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      tags:
+      - v1
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConferenceCommitteeReport'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/ConferenceCommitteeReport'
           description: ''
   /api/v1/conference-committees/:
     get:
@@ -785,6 +1025,42 @@ paths:
               schema:
                 $ref: '#/components/schemas/EventsResponse'
           description: ''
+  /api/v1/files/:
+    get:
+      operationId: v1_files_retrieve
+      description: Serves the PDF behind every document URL the API returns. Works
+        without a key at a much lower rate limit than the rest of the API; send your
+        API key for the normal limit.
+      summary: Download a document as PDF
+      parameters:
+      - in: query
+        name: apn
+        schema:
+          type: string
+        description: Document APN, as embedded in the document URLs other endpoints
+          return.
+        required: true
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      tags:
+      - Files
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/fiscal-notes/:
     get:
       operationId: v1_fiscal_notes_list
@@ -997,7 +1273,13 @@ paths:
         name: bill
         schema:
           type: string
-        description: Bill number, normalized form (HB2001)
+        description: Older name for `bill_no`.
+        deprecated: true
+      - in: query
+        name: bill_no
+        schema:
+          type: string
+        description: Canonical bill number, e.g. HB2001.
       - in: query
         name: chamber
         schema:
@@ -1633,6 +1915,121 @@ paths:
               schema:
                 $ref: '#/components/schemas/Legislation'
           description: ''
+  /api/v1/minutes/:
+    get:
+      operationId: v1_minutes_list
+      description: |-
+        Published committee minutes.
+
+        Filter examples:
+            ?committee=ctte_h_education_1
+            ?hearing_date=2026-03-12
+      parameters:
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: committee
+        schema:
+          type: string
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      - in: query
+        name: hearing_date
+        schema:
+          type: string
+          format: date
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMinutesList'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/PaginatedMinutesList'
+          description: ''
+  /api/v1/minutes/{apn}/:
+    get:
+      operationId: v1_minutes_retrieve
+      description: |-
+        Published committee minutes.
+
+        Filter examples:
+            ?committee=ctte_h_education_1
+            ?hearing_date=2026-03-12
+      parameters:
+      - in: path
+        name: apn
+        schema:
+          type: string
+          pattern: ^[^?]+$
+        required: true
+      - in: query
+        name: biennium
+        schema:
+          type: string
+        description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - msgpack
+      tags:
+      - v1
+      security:
+      - ApiKeyAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Minutes'
+            application/msgpack:
+              schema:
+                $ref: '#/components/schemas/Minutes'
+          description: ''
   /api/v1/now/:
     get:
       operationId: v1_now_retrieve
@@ -1968,7 +2365,13 @@ paths:
         name: bill
         schema:
           type: string
-        description: Bill number
+        description: Older name for `bill_no`.
+        deprecated: true
+      - in: query
+        name: bill_no
+        schema:
+          type: string
+        description: Canonical bill number, e.g. HB2001.
       - in: query
         name: format
         schema:
@@ -2151,6 +2554,12 @@ paths:
         description: Two-year cycle, e.g. b2025_26. Defaults to the active biennium.
       - in: query
         name: bill
+        schema:
+          type: string
+        description: Older name for `bill_no`.
+        deprecated: true
+      - in: query
+        name: bill_no
         schema:
           type: string
         description: Canonical bill number, e.g. HB2001.
@@ -2397,6 +2806,75 @@ paths:
           description: ''
 components:
   schemas:
+    Amendment:
+      type: object
+      properties:
+        chamber:
+          type: string
+        rn:
+          type: string
+          description: Revisor request number
+        offered_by:
+          type: string
+        offered:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        decided:
+          type: string
+          format: date-time
+          nullable: true
+        vote_tally:
+          type: string
+        vote:
+          type: string
+        document:
+          type: string
+        bill_no:
+          type: string
+      required:
+      - bill_no
+      - chamber
+      - decided
+      - document
+      - offered
+      - offered_by
+      - rn
+      - status
+      - vote
+      - vote_tally
+    AmendmentsEnvelope:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        next_offset:
+          type: integer
+          nullable: true
+        previous_offset:
+          type: integer
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Amendment'
+      required:
+      - count
+      - next
+      - next_offset
+      - previous
+      - previous_offset
+      - results
     ApiRootResponse:
       type: object
       properties:
@@ -2427,10 +2905,16 @@ components:
         conference-committees:
           type: string
           format: uri
+        conference-committee-reports:
+          type: string
+          format: uri
         votes:
           type: string
           format: uri
         testimony:
+          type: string
+          format: uri
+        minutes:
           type: string
           format: uri
         fiscal-notes:
@@ -2454,6 +2938,12 @@ components:
         subjects:
           type: string
           format: uri
+        committee_reports:
+          type: string
+          format: uri
+        amendments:
+          type: string
+          format: uri
         governor_actions:
           type: string
           format: uri
@@ -2473,11 +2963,14 @@ components:
           type: string
           format: uri
       required:
+      - amendments
       - appointments
       - biennia
       - bill_status
       - chamber_status
+      - committee_reports
       - committees
+      - conference-committee-reports
       - conference-committees
       - daily-calendars
       - daily-journals
@@ -2489,6 +2982,7 @@ components:
       - leadership
       - legislators
       - measures
+      - minutes
       - now
       - search
       - session-days
@@ -2572,6 +3066,83 @@ components:
       required:
       - active
       - archived
+    BillStatusAmendment:
+      type: object
+      properties:
+        chamber:
+          type: string
+        rn:
+          type: string
+          description: Revisor request number
+        offered_by:
+          type: string
+        offered:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        decided:
+          type: string
+          format: date-time
+          nullable: true
+        vote_tally:
+          type: string
+        vote:
+          type: string
+        document:
+          type: string
+      required:
+      - chamber
+      - decided
+      - document
+      - offered
+      - offered_by
+      - rn
+      - status
+      - vote
+      - vote_tally
+    BillStatusCommitteeReport:
+      type: object
+      properties:
+        chamber:
+          type: string
+        committee:
+          type: string
+        recommendation:
+          type: string
+        amended:
+          type: boolean
+        reported:
+          type: string
+          format: date-time
+        document:
+          type: string
+      required:
+      - amended
+      - chamber
+      - committee
+      - document
+      - recommendation
+      - reported
+    BillStatusConferenceReport:
+      type: object
+      properties:
+        chamber:
+          type: string
+        released:
+          type: string
+          format: date-time
+          nullable: true
+        document:
+          type: string
+        brief:
+          type: string
+      required:
+      - brief
+      - chamber
+      - document
+      - released
     BillStatusEntry:
       type: object
       properties:
@@ -2591,6 +3162,10 @@ components:
           type: array
           items:
             type: string
+        REQUESTED_BY:
+          type: string
+        REQUESTED_FOR:
+          type: string
         status:
           type: string
         status_label:
@@ -2603,6 +3178,18 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/BillStatusVersion'
+        committee_reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/BillStatusCommitteeReport'
+        amendments:
+          type: array
+          items:
+            $ref: '#/components/schemas/BillStatusAmendment'
+        conference_committee_reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/BillStatusConferenceReport'
         history:
           type: array
           items:
@@ -2611,9 +3198,14 @@ components:
           type: string
           description: List endpoint only
       required:
+      - REQUESTED_BY
+      - REQUESTED_FOR
+      - amendments
       - bill_no
       - bill_no_display
       - chamber
+      - committee_reports
+      - conference_committee_reports
       - history
       - measure_state
       - short_title
@@ -2647,6 +3239,10 @@ components:
         amendment_report_url:
           type: string
           nullable: true
+        conference_committee_report:
+          type: string
+        conference_committee_report_brief:
+          type: string
       required:
       - action_code
       - chamber
@@ -2770,6 +3366,96 @@ components:
       - rev_date
       - status
       - title
+    CommitteeReport:
+      type: object
+      properties:
+        chamber:
+          type: string
+        committee:
+          type: string
+        recommendation:
+          type: string
+        amended:
+          type: boolean
+        reported:
+          type: string
+          format: date-time
+        document:
+          type: string
+        bill_no:
+          type: string
+      required:
+      - amended
+      - bill_no
+      - chamber
+      - committee
+      - document
+      - recommendation
+      - reported
+    CommitteeReportsEnvelope:
+      type: object
+      properties:
+        count:
+          type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
+        next_offset:
+          type: integer
+          nullable: true
+        previous_offset:
+          type: integer
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CommitteeReport'
+      required:
+      - count
+      - next
+      - next_offset
+      - previous
+      - previous_offset
+      - results
+    ConferenceCommitteeReport:
+      type: object
+      description: |-
+        Rows carry an annotated ``released``; context ``releases`` maps
+        report apn to the brief named by its release entry.
+      properties:
+        apn:
+          type: string
+        bill_no:
+          type: string
+          maxLength: 20
+        chamber:
+          type: string
+          readOnly: true
+        released:
+          type: string
+          format: date-time
+          nullable: true
+        document:
+          type: string
+          readOnly: true
+        brief:
+          type: string
+          readOnly: true
+        rev_date:
+          type: string
+          format: date-time
+      required:
+      - apn
+      - brief
+      - chamber
+      - document
+      - released
+      - rev_date
     ConferenceSchedule:
       type: object
       properties:
@@ -3007,6 +3693,14 @@ components:
       properties:
         count:
           type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
         next_offset:
           type: integer
           nullable: true
@@ -3019,7 +3713,9 @@ components:
             $ref: '#/components/schemas/GovernorAction'
       required:
       - count
+      - next
       - next_offset
+      - previous
       - previous_offset
       - results
     Hearing:
@@ -3192,6 +3888,14 @@ components:
       properties:
         count:
           type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
         next_offset:
           type: integer
           nullable: true
@@ -3204,7 +3908,9 @@ components:
             $ref: '#/components/schemas/Hearing'
       required:
       - count
+      - next
       - next_offset
+      - previous
       - previous_offset
       - results
     Leadership:
@@ -3268,6 +3974,12 @@ components:
         long_title:
           type: string
         sponsor: {}
+        requested_by:
+          type: string
+          readOnly: true
+        requested_for:
+          type: string
+          readOnly: true
         apn:
           type: string
         amended_status:
@@ -3288,6 +4000,8 @@ components:
       - biennium
       - bill_no
       - leg_type
+      - requested_by
+      - requested_for
       - rev_date
       - sections_amended
       - sections_repealed
@@ -3443,6 +4157,14 @@ components:
           type: string
         count:
           type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
         next_offset:
           type: integer
           nullable: true
@@ -3458,7 +4180,9 @@ components:
       - count
       - kpid
       - name
+      - next
       - next_offset
+      - previous
       - previous_offset
       - results
     LegislatorVotingRecordTally:
@@ -3593,6 +4317,29 @@ components:
       - ksa_ref
       - section_num
       - text
+    Minutes:
+      type: object
+      properties:
+        apn:
+          type: string
+        committee:
+          type: string
+          maxLength: 100
+        hearing_date:
+          type: string
+          format: date
+          nullable: true
+        document:
+          type: string
+          readOnly: true
+        rev_date:
+          type: string
+          format: date-time
+      required:
+      - apn
+      - committee
+      - document
+      - rev_date
     NowChambers:
       type: object
       properties:
@@ -3681,6 +4428,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Committee'
+    PaginatedConferenceCommitteeReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConferenceCommitteeReport'
     PaginatedConferenceScheduleList:
       type: object
       required:
@@ -3842,6 +4612,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Legislator'
+    PaginatedMinutesList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Minutes'
     PaginatedSessionDayList:
       type: object
       required:
@@ -4011,6 +4804,18 @@ components:
         * `present` - present
         * `absent` - absent
         * `not_voting` - not_voting
+    StatusEnum:
+      enum:
+      - adopted
+      - rejected
+      - withdrawn
+      - pending
+      type: string
+      description: |-
+        * `adopted` - adopted
+        * `rejected` - rejected
+        * `withdrawn` - withdrawn
+        * `pending` - pending
     StatuteAffectedByEntry:
       type: object
       properties:
@@ -4124,6 +4929,14 @@ components:
       properties:
         count:
           type: integer
+        next:
+          type: string
+          format: uri
+          nullable: true
+        previous:
+          type: string
+          format: uri
+          nullable: true
         next_offset:
           type: integer
           nullable: true
@@ -4136,7 +4949,9 @@ components:
             $ref: '#/components/schemas/Subject'
       required:
       - count
+      - next
       - next_offset
+      - previous
       - previous_offset
       - results
     SupplementalNote:
