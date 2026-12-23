@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-22T19:58:57Z",
+  "published_at": "2026-12-23T19:41:19Z",
   "included": [
     "civic.db",
     "registry",
@@ -11,10 +11,10 @@
     "playbook"
   ],
   "archive": {
-    "ran_at": "2026-12-22T19:55:57Z",
+    "ran_at": "2026-12-23T19:37:15Z",
     "targets": 11,
     "ok": 7,
-    "changed": 4,
+    "changed": 6,
     "failed": [
       {
         "slug": "governor-office",
@@ -238,14 +238,14 @@
     "errors": []
   },
   "social": {
-    "ran_at": "2026-12-22T19:58:40Z",
+    "ran_at": "2026-12-23T19:40:59Z",
     "accounts": [
       {
         "person_id": "holscher-cindy",
         "handle": "cindyforkansas.bsky.social",
         "status": "probable",
-        "seen_this_run": 680,
-        "stored": 680,
+        "seen_this_run": 681,
+        "stored": 681,
         "complete": true,
         "missing": 0,
         "flagged": 165
