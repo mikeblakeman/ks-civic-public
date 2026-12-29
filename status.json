@@ -1,5 +1,5 @@
 {
-  "published_at": "2026-12-28T23:28:01Z",
+  "published_at": "2026-12-29T20:52:50Z",
   "included": [
     "civic.db",
     "registry",
@@ -11,7 +11,7 @@
     "playbook"
   ],
   "archive": {
-    "ran_at": "2026-12-28T23:24:04Z",
+    "ran_at": "2026-12-29T20:48:24Z",
     "targets": 11,
     "ok": 7,
     "changed": 5,
@@ -238,14 +238,14 @@
     "errors": []
   },
   "social": {
-    "ran_at": "2026-12-28T23:27:43Z",
+    "ran_at": "2026-12-29T20:52:31Z",
     "accounts": [
       {
         "person_id": "holscher-cindy",
         "handle": "cindyforkansas.bsky.social",
         "status": "probable",
-        "seen_this_run": 685,
-        "stored": 685,
+        "seen_this_run": 686,
+        "stored": 686,
         "complete": true,
         "missing": 0,
         "flagged": 165

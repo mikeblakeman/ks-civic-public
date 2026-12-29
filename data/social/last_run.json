@@ -1,12 +1,12 @@
 {
-  "ran_at": "2026-12-28T23:27:43Z",
+  "ran_at": "2026-12-29T20:52:31Z",
   "accounts": [
     {
       "person_id": "holscher-cindy",
       "handle": "cindyforkansas.bsky.social",
       "status": "probable",
-      "seen_this_run": 685,
-      "stored": 685,
+      "seen_this_run": 686,
+      "stored": 686,
       "complete": true,
       "missing": 0,
       "flagged": 165
